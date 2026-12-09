@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Solo Leveling Quiz: Arise, Hunter</title>
+<meta name="claude:search" content="A Solo Leveling trivia quiz game made by Mark. Register a hunter name, answer 10 multiple-choice questions, earn XP, and get a hunter rank. Styled like the blue System windows from the anime; works on desktop and mobile. Also called an anime quiz or manhwa trivia.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="fog" aria-hidden="true"></canvas>
+<main class="window">
+
+  <section id="start">
+    <span class="tag">[SYSTEM] NEW PLAYER DETECTED</span>
+    <h1>Solo Leveling<br>Hunter Quiz</h1>
+    <p>You have been chosen as a Player. Register your hunter name, answer 10 questions, and earn your rank.</p>
+    <label for="name" class="sr" style="position:absolute;left:-9999px">Hunter name</label>
+    <input id="name" maxlength="20" placeholder="Enter your hunter name" autocomplete="off">
+    <div class="err" id="err" role="alert"></div>
+    <button class="btn" id="go">Begin the Dungeon</button>
+  </section>
+
+  <section id="quiz" class="hidden">
+    <div class="hud"><span>Hunter <b id="hn"></b></span><span>XP <b id="xp">0</b></span></div>
+    <div class="bar" role="progressbar" aria-label="Quiz progress" aria-valuemin="0" aria-valuemax="10"><i id="pb"></i></div>
+    <div class="hud"><span id="qn"></span></div>
+    <h2 id="q"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="fb" id="fb" aria-live="polite"></div>
+    <button class="btn hidden" id="next">Next Question</button>
+  </section>
+
+  <section id="end" class="hidden center">
+    <span class="tag">[SYSTEM] QUEST COMPLETE</span>
+    <h2 id="who"></h2>
+    <div class="rank" id="rank"></div>
+    <div id="title" style="font-weight:700;font-size:1.2rem"></div>
+    <p id="msg"></p>
+    <div class="stats">
+      <div>Total XP<b id="fxp"></b></div>
+      <div>Correct answers<b id="fc"></b></div>
+    </div>
+    <button class="btn" id="retake">Retake the Quiz</button>
+  </section>
+
+  <footer>Made by Mark</footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
